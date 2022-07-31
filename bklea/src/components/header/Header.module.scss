@@ -1,0 +1,77 @@
+#header {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+
+    .sectionWrapper {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        height: 100%;
+        background-image: linear-gradient(-80deg,#2196F3 0%, rgba($color: #212121, $alpha: 0.8) 80%);
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+
+        section {
+            width: 30%;
+        }
+
+        section > h1 {
+            color: white;
+            margin: 2em 0;
+            font-size: 4em;
+            line-height: 0;
+        }
+
+        >section:last-child {
+            // display: flex;
+            flex-direction: column;
+            height: auto;
+            position: relative;
+
+            p {
+                position: relative;
+                color: wheat;
+            }
+        }
+
+        section > button {
+            // position: relative;
+            // bottom: 5em;
+            color: rgb(242, 242, 242);
+            z-index: 1000;
+            border-radius: 5em;
+            padding: 1em 2em;
+            margin: 3em 0;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+    }
+}
+
+#smallheader {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    #overlay {
+        position: absolute;
+        z-index: 2;
+        height: 100%;
+        width: 100%;
+        background-image: linear-gradient(180deg,  rgba($color: #212121, $alpha: 0.8) 50%, #2196F3);
+    }
+
+    h1 {
+        font-size: 3em;
+        color: white;
+        z-index: 3;
+    }
+}

@@ -1,0 +1,15 @@
+#bookingContent {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+
+    h2 {
+        margin: 3em 0;
+    }
+
+    #cardswrapper {
+        flex-wrap: wrap;
+        width: 80%;
+    }
+}

@@ -1,0 +1,58 @@
+#adminAuth {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3em;
+
+    form {
+        width: 40%;
+    }
+
+    label {
+        margin-bottom: .5em;
+    }
+
+    input, select, textarea {
+        padding: .7em;
+        font-size: 1.3em;
+        font-weight: lighter;
+        border: 1px solid black;
+    } 
+    input[type=submit] {
+        background-color:yellowgreen;
+        border: 0 solid;
+        box-shadow: 0 3px 13px -5px rgba($color: #000000, $alpha: .4);
+        cursor: pointer;
+    }
+}
+
+#admin {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3em;
+    // width: 80%;
+
+    #cardswrapper {
+        flex-wrap: wrap;
+        width: 80%;
+    }
+
+}
+
+
+#adminHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3em;
+
+    h1 {
+        width: 100%;
+        text-align: left;
+    }
+
+    .line {
+        width: 100%;
+    }
+}

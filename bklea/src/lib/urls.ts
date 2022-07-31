@@ -1,0 +1,1 @@
+export const locationURL = 'http://localhost:3000'

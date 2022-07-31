@@ -1,0 +1,49 @@
+#card {
+    width: 30%;
+    margin: 1em 1.5%;
+    height: 15em;
+    background-color: yellow;
+}
+
+#selectMultiOpts{
+    width: 100%;
+    border-bottom: 1px solid black; 
+    padding: .8em;
+    cursor: pointer;
+    transition: all .4s ease-in-out;
+    background-color: white;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+#selectMultiOpts:hover {
+    background-color: rgba(220, 220, 220, 0.766);
+}
+
+#selectMultiWrapper {
+    display: flex;
+    flex-direction: row;
+    cursor: pointer;
+    width: 100%;
+    height: 3em;
+    border: 1px solid black;
+    position: relative;
+    padding: .3em;
+    flex-wrap: wrap;
+
+    p:first-child, .close {
+        margin-left: .3em
+    }
+
+    .close {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: red;
+        padding: .4em;
+        position: relative;
+        right: 0%;
+    }
+}

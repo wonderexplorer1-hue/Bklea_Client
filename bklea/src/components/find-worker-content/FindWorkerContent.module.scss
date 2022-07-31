@@ -1,0 +1,54 @@
+#findworkercontent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3em 0;
+}
+
+#workerbytagrow {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+
+    .line {
+        border: 1px solid black;
+        margin-bottom: 1em;
+        width: 95%;
+    }
+
+    div {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .firsdiv {
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2.5%;
+    }
+}
+
+#wokercard {
+    width: 20%;
+    margin: 0 2.5% 3em;
+    height: 10em;
+    background-color: yellow;
+}
+
+#workertaglist {
+    display: flex;
+    justify-content: center;
+
+    .div {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        width: 80%;
+        padding: 6em 3em;
+    }
+}
+
+#cardswrapper {
+    flex-wrap: wrap;
+    width: 80%;
+}

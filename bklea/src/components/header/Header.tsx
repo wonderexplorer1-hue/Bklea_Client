@@ -1,0 +1,40 @@
+import styles from './Header.module.scss'
+import homeStyles from '../home-content/HomeContent.module.scss'
+import Image from 'next/image'
+import worker from '../../../public/worker.jpeg'
+import Navbar from '../navbar/Navbar'
+import Link from 'next/link'
+
+const Header = () => {
+    return (
+        <div id={styles.header}>
+            <Navbar />
+            <Image 
+                objectPosition={'absolute'}
+                layout="fill"
+                objectFit="cover"
+                src={worker}
+            />
+            <div className={styles.sectionWrapper}>
+                <section>
+                    <h1>Fast</h1>
+                    <h1>Reliable</h1>
+                    <h1>Dependable</h1>
+                </section>
+
+                <section>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum voluptas aspernatur ab aliquid dolores. At nihil libero ex quasi vel minima harum voluptas illo quisquam, exercitationem molestiae debitis facilis quod.
+                    </p>
+                    <Link href={`#${homeStyles.homecontent}`}>
+                        <button>
+                            Get Started
+                        </button>
+                    </Link>
+                </section>
+            </div>
+        </div>
+    )
+}
+
+export default Header
