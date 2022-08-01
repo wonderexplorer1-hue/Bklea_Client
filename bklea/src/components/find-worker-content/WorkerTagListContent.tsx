@@ -1,11 +1,31 @@
+import { useEffect, useState } from 'react'
+import { locationURL } from '../../lib/urls'
 import styles from './FindWorkerContent.module.scss'
 import WorkerCard from './WorkerCard'
 
-const WorkerTagListContent = ({ worker }: any) => {
+
+const WorkerTagListContent = ({ tag }: any) => {
+    const [workers, setWorkers] = useState<Worker[]>()
+
+    const getWorkers = () => {
+        fetch(`${locationURL}/api/workers?tag=${tag}`)
+        .then((data) => {
+            return data.json()
+        })
+        .then((data) => {
+            console.log('Data', data)
+            setWorkers(data)
+        })
+    }
+    
+    useEffect(() => {
+        if (tag) getWorkers()
+    }, [tag])
+    
     return (
         <div id={styles.workertaglist}>
             <div className={styles.div}>
-                {[1,2,3,4].map(worker => (
+                {workers && workers.map((worker:Worker) => (
                     <WorkerCard worker={worker} />
                 ))}
             </div>

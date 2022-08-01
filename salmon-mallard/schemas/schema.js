@@ -3,15 +3,15 @@ import createSchema from 'part:@sanity/base/schema-creator'
 
 // Then import schema types from any plugins that might expose them
 import schemaTypes from 'all:part:@sanity/base/schema-type'
-import animal from './animal'
-import worker from './worker'
+import workers from './workers'
+import tags from './tags'
 
 // Then we give our schema to the builder and provide the result to Sanity
 export default createSchema({
-  name: 'default',
+  name: 'bklea',
   types: schemaTypes.concat([
-    animal,
-    worker
+    workers,
+    tags
   ]),
 })
 

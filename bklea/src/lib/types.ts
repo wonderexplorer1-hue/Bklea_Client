@@ -32,3 +32,8 @@ export type SelectInputOption = {
     selected?: boolean,
     disabled?: boolean
 }
+
+export type Tag = {
+    _id: string,
+    name: string
+}

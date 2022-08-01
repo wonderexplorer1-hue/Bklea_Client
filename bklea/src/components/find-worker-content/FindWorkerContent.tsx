@@ -1,19 +1,19 @@
 import styles from './FindWorkerContent.module.scss'
-import { Column, Row } from '../../shared'
+import { Row } from '../../shared'
 import TagCard from './TagCard'
+import { Tag } from '../../lib/types'
 
-const FindWorkerContent = () => {
+const FindWorkerContent = ({ tags=[] }) => {
     return (
         <div id={styles.findworkercontent}>
             <h2>
                 Find Workers
             </h2>
             <Row id={styles.cardswrapper} alignHorizontal='flex-start'>
-                {['plumbier', 'driver', 'Internet'].map(tag => (
-                    <TagCard tag={tag.toLocaleUpperCase()}  />
+                {tags.map((tag:Tag) => (
+                    <TagCard tag={tag.name}  />
                 ))}
             </Row>
-
         </div>
     )
 }

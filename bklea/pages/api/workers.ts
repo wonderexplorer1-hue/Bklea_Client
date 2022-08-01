@@ -4,8 +4,31 @@ import type { Worker } from '../../src/lib/types'
 import { v4 as uuid } from 'uuid';
 import sanityClient from '../../config/sanityClient'
 
+const getWorker = async (req:NextApiRequest, res: NextApiResponse) => {
+  const { tag } = req.query
 
-const post =async (req:NextApiRequest, res: NextApiResponse) => {
+  try {
+    let tags = await sanityClient.fetch(`*[_type == "workers" && "${tag}" in tags]{
+      _id,
+      date,
+      workerId,
+      fullname,
+      profession,
+      phonenumber,
+      password,
+      status,
+      tags,
+      jobIds,
+      description,
+      _type
+    }`)
+    res.status(200).send(tags)
+  } catch (error) {
+    res.send(error)
+  }
+}
+
+const createWorker = async (req:NextApiRequest, res: NextApiResponse) => {
   const {
     fullname,
     profession,
@@ -48,9 +71,11 @@ export default function handler(
 ) {
   switch (req.method) {
     case 'POST':
-      post(req, res)
+      createWorker(req, res)
       break;
-  
+    case 'GET':
+      getWorker(req, res)
+      break;
     default:
       res.status(400).send({ success: false })
       break;

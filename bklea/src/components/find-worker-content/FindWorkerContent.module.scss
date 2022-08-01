@@ -32,7 +32,16 @@
     width: 20%;
     margin: 0 2.5% 3em;
     height: 10em;
-    background-color: yellow;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 6px 10px -3px rgba($color: #000000, $alpha: .2);
+
+    p {
+        font-weight: bold;
+    }
 }
 
 #workertaglist {

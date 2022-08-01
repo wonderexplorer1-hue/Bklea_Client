@@ -2,16 +2,16 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import sanityClient from '../../config/sanityClient'
 
-const get = async (res: NextApiResponse) => {
+const getTags = async (res: NextApiResponse) => {
     try {
         let tags = await sanityClient.fetch('*[_type == "tags"]{name, _id}')
         res.status(200).send(tags)
     } catch (error) {
         res.send(error)
     }
-
 }
-const post = async (req: NextApiRequest, res: NextApiResponse) => {
+
+const createTag = async (req: NextApiRequest, res: NextApiResponse) => {
     try {
         const { name } = req.body
         const nameLower = name.toLowerCase()
@@ -29,13 +29,13 @@ export default function handler(
 ) {
     switch (req.method) {
         case 'POST':
-            post(req, res)
+            createTag(req, res)
             break;
         case 'GET':
-            get(res)
+            getTags(res)
             break;
         default:
-            get(res)
+            getTags(res)
             break;
     }
 //   if (req.method === 'POST') {
