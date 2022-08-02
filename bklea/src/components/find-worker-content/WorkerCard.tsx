@@ -1,8 +1,8 @@
 import styles from './FindWorkerContent.module.scss'
 
-const WorkerCard = ({ worker }: any) => {
+const WorkerCard = ({ worker, showPopup }: any) => {
     return (
-        <div id={styles.wokercard}>
+        <div id={styles.wokercard} onClick={showPopup}>
             <p>{worker.fullname}</p>
             <small>{worker.profession.toUpperCase()}</small>
         </div>

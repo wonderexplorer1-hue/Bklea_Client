@@ -2,7 +2,12 @@
     width: 30%;
     margin: 1em 1.5%;
     height: 15em;
-    background-color: yellow;
+    background-color: white;
+    box-shadow: 0 6px 19px -3px rgba($color: #000000, $alpha: .2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
 }
 
 #selectMultiOpts{
@@ -46,4 +51,10 @@
         position: relative;
         right: 0%;
     }
+}
+
+#line {
+    border: 1px solid black;
+    margin-bottom: 1em;
+    width: 100%;
 }

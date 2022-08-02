@@ -38,9 +38,9 @@ export const getStaticProps: GetStaticProps = async () => {
   // const { about, skills, projects } = getAboutString()
 
   return {
-      props: {
-        
-      }
+    props: {
+      
+    }
   }
 }
 
