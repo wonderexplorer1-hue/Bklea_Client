@@ -1,4 +1,5 @@
 import { Line } from "../../shared"
+import HeadInfo from "../header/HeadInfo"
 import styles from './AdminContent.module.scss'
 
 const AdminHeaderContent = () => {
@@ -17,8 +18,9 @@ const AdminHeaderContent = () => {
 
     return (
         <div id={styles.adminHeader}>
+            <HeadInfo />
             <h1>Bklea Admin</h1>
-            <Line className={styles.line} />
+            <Line />
         </div>
     )
 }

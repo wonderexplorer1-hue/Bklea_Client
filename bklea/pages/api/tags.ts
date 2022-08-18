@@ -38,31 +38,5 @@ export default function handler(
             getTags(res)
             break;
     }
-//   if (req.method === 'POST') {
-//     const {
-//       fullname,
-//       username,
-//       profession,
-//       phonenumber,
-//       tags,
-//       description,
-//     } = req.body
 
-//     let worker: Worker = {
-//       workerId: uuid(),
-//       fullname,
-//       username,
-//       profession,
-//       phonenumber,
-//       tags,
-//       description,
-//       status: 'Pending',
-//       date: Date.now().toPrecision(),
-//       _type: 'worker',
-//     }
-//     sanityClient.create(worker)
-//     res.redirect('/register')
-//   } else {
-//     res.redirect(404, '/404')
-//   }
 }

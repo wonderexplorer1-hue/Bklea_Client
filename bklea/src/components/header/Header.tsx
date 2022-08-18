@@ -4,10 +4,12 @@ import Image from 'next/image'
 import worker from '../../../public/worker.jpeg'
 import Navbar from '../navbar/Navbar'
 import Link from 'next/link'
+import HeadInfo from './HeadInfo'
 
 const Header = () => {
     return (
         <div id={styles.header}>
+            <HeadInfo />
             <Navbar />
             <Image 
                 objectPosition={'absolute'}

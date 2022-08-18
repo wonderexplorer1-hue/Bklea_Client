@@ -15,6 +15,7 @@ const Register: NextPage = ({ tags }: InferGetStaticPropsType<typeof getStaticPr
 export const getStaticProps: GetStaticProps = async () => {
   console.log(locationURL)
   let tags = await (await fetch(`${locationURL}/api/tags`)).json()
+  
   tags = tags.map((tag: any) => ({name: tag.name, value: tag._id}))
 
   return {

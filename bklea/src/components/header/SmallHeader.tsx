@@ -2,10 +2,12 @@ import styles from './Header.module.scss'
 import Image from 'next/image'
 import worker from '../../../public/worker.jpeg'
 import Navbar from '../navbar/Navbar'
+import HeadInfo from './HeadInfo'
 
 const SmallHeader = ({title}:any) => {
     return (
         <div id={styles.smallheader}>
+            <HeadInfo />
             <Navbar />
             <Image 
                 objectPosition={'absolute'}

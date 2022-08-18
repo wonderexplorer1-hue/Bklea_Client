@@ -12,7 +12,7 @@ const BookingContent = () => {
 
             <Row id={styles.cardswrapper} alignHorizontal='flex-start'>
                 {['Driver','Car Wash','Utensils'].map(data => (
-                    <BookingCard data={data} />
+                    <BookingCard data={data} path={'booking'} />
                 ))}
             </Row>
         </div>

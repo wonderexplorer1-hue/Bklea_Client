@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { Card } from '../../shared'
 
-const BookingCard = ({ data }:any) => {
+const BookingCard = ({ data, path }:any) => {
     return (
         <Card>
-            <Link href={`/booking/${data}`}>{data}</Link>
+            <Link href={`/${path}/${data}`}>{data}</Link>
         </Card>
     )
 }

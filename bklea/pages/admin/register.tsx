@@ -2,10 +2,11 @@ import type { GetStaticProps, InferGetStaticPropsType, NextPage } from 'next'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import AdminHeaderContent from '../../src/components/admin-content/AdminHeaderContent'
+import AdminRegisterContent from '../../src/components/admin-content/AdminRegisterContent'
 import { checkSecret } from '../../src/lib/functions'
 import { ADMIN_CODE } from '../../src/lib/Strings'
 
-const RegisterAdmin: NextPage = ({ tags }: InferGetStaticPropsType<typeof getStaticProps>) => {
+const RegisterAdmin: NextPage = () => {
     const [isAdmin, setAdminStatus] = useState<boolean>(false)
 
     useEffect(() => {
@@ -21,6 +22,7 @@ const RegisterAdmin: NextPage = ({ tags }: InferGetStaticPropsType<typeof getSta
         return (
             <div>
                 <AdminHeaderContent />
+                <AdminRegisterContent />
             </div>
         )
     }

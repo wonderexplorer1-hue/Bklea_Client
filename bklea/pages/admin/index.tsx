@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { checkSecret } from '../../src/lib/functions'
 import AdminContent from '../../src/components/admin-content/AdminContent'
 import AdminHeaderContent from '../../src/components/admin-content/AdminHeaderContent'
-import AdminAuthContent from '../../src/components/admin-content/AdminAuthContnet'
+import AdminAuthContent from '../../src/components/admin-content/AdminAuthContent'
 
 const Admin: NextPage = () => {
   const [isAdmin, setAdminStatus] = useState<boolean>(false)

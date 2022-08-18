@@ -1,9 +1,10 @@
 import type { GetStaticProps, InferGetStaticPropsType, NextPage } from 'next'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import AdminHeaderContent from '../../src/components/admin-content/AdminHeaderContent'
-import { checkSecret } from '../../src/lib/functions'
-import { ADMIN_CODE } from '../../src/lib/Strings'
+import AdminBookingContent from '../../../src/components/admin-content/AdminBookingContent'
+import AdminHeaderContent from '../../../src/components/admin-content/AdminHeaderContent'
+import { checkSecret } from '../../../src/lib/functions'
+import { ADMIN_CODE } from '../../../src/lib/Strings'
 
 const BookingAdmin: NextPage = () => {
     const [isAdmin, setAdminStatus] = useState<boolean>(false)
@@ -21,6 +22,7 @@ const BookingAdmin: NextPage = () => {
         return (
             <div>
                 <AdminHeaderContent />
+                <AdminBookingContent />
             </div>
         )
     }

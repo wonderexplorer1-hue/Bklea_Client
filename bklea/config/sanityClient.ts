@@ -1,4 +1,6 @@
 import { createClient } from "next-sanity";
+import imageUrlBuilder from "san";
+
 
 const sanityClient = createClient({
     projectId: "27bs7ljm",
