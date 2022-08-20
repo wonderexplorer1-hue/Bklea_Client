@@ -1,9 +1,13 @@
+import { Booking } from "../../lib/types"
 import { Row } from "../../shared"
 import BookingCard from "./BookingCard"
 import styles from './BookingContent.module.scss'
 
+type PropsData = {
+    bookingItems: Booking[]
+}
 
-const BookingContent = () => {
+const BookingContent = ({ bookingItems }: PropsData) => {
     return (
         <div id={styles.bookingContent}>
             <h2>
@@ -11,8 +15,8 @@ const BookingContent = () => {
             </h2>
 
             <Row id={styles.cardswrapper} alignHorizontal='flex-start'>
-                {['Driver','Car Wash','Utensils'].map(data => (
-                    <BookingCard data={data} path={'booking'} />
+                {bookingItems.map((data, ind:number) => (
+                    <BookingCard key={ind} data={data} path={'booking'} />
                 ))}
             </Row>
         </div>

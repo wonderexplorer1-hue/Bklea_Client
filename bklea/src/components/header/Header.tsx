@@ -25,8 +25,10 @@ const Header = () => {
                 </section>
 
                 <section>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum voluptas aspernatur ab aliquid dolores. At nihil libero ex quasi vel minima harum voluptas illo quisquam, exercitationem molestiae debitis facilis quod.
+                    <p style={{ fontSize: '1.2em'}}>
+                        Bklea provides services to increase opportunities for workers to find
+                        work and people to order items based on their needs. Bklea focuses on customer
+                        service to provide the best experience to its clients.  
                     </p>
                     <Link href={`#${homeStyles.homecontent}`}>
                         <button>

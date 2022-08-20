@@ -16,6 +16,7 @@ const textArea = ({
     placeholder,
     hideLabel=false,
     value,
+    defaultValue,
     isDisabled,
     inputStyles,
     labelStyles,
@@ -42,6 +43,7 @@ const textArea = ({
             onChange={onChange}
             maxLength={max}
             minLength={min}
+            defaultValue={defaultValue}
             style={{ 
                 width: '100%',
                 minHeight: '5em',

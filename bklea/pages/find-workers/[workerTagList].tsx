@@ -10,10 +10,9 @@ import Popup from '../../src/components/find-worker-content/Popup'
 const FindWorkerTag: NextPage = () => {
     const router = useRouter()
     const { workerTagList }:any = router.query
-    const [worker, setWorker] = useState<Worker>()
+    const [worker, setWorker] = useState<Worker | null>(null)
     
     const showPopup = (data:Worker) => {
-    
         setWorker(data)
         console.log("DATA", worker)
     }

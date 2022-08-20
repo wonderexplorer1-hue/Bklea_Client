@@ -12,6 +12,7 @@
         display: flex;
         flex-direction: row;
         justify-content: center;
+        margin-bottom: 5em;
     }
 
     button {
@@ -23,7 +24,7 @@
         font-weight: bold;
         margin: 2em;
         color: white;
-        background-color: rgb(39, 23, 23);
+        background-color: #FF5252;
         cursor: pointer;
         transition: all .7s ease-in-out;
         box-shadow: 0 13px 18px -5px rgba($color: #000000, $alpha: 0.3);

@@ -16,7 +16,7 @@ export default {
         {
             name: 'images',
             type: 'array',
-            of: [{type: 'image'}],
+            of: [{type: 'string'}],
             title: 'Images'
         },
         {

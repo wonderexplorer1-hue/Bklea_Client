@@ -1,4 +1,4 @@
-export const locationURL = 'http://localhost:3000'
+export const locationURL = process.env.NODE_ENV === 'development'? 'http://localhost:3000' : ''
 
 
 // <p>

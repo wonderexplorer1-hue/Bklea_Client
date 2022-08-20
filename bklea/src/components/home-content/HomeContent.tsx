@@ -10,10 +10,10 @@ const HomeContent = () => {
                 <Link href={'/find-workers'}><button>Find Workers</button></Link>
                 <Link href={'/booking'}><button>Booking</button></Link>
             </div>
-            <h1>Contacts</h1>
+            {/* <h1>Contacts</h1>
             <div>
                 Address and phone number here
-            </div>
+            </div> */}
         </div>
     )
 }

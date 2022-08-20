@@ -1,10 +1,22 @@
-import Link from 'next/link'
+import { useRouter } from 'next/router'
+import { Booking } from '../../lib/types'
 import { Card } from '../../shared'
 
-const BookingCard = ({ data, path }:any) => {
+type PropsData = {
+    data: Booking,
+    path: string
+}
+
+const BookingCard = ({ data, path }:PropsData) => {
+    const router = useRouter()
+    const toBookingPage = () => {
+        sessionStorage.setItem('bookingItem', JSON.stringify(data))
+        router.push(`/${path}/${data.name}`)
+    }  
+
     return (
-        <Card>
-            <Link href={`/${path}/${data}`}>{data}</Link>
+        <Card onClick={toBookingPage}>
+            <p>{data.name}</p>
         </Card>
     )
 }

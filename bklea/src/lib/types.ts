@@ -37,3 +37,12 @@ export type Tag = {
     _id: string,
     name: string
 }
+
+export type Booking = {
+    _id: string,
+    name: string,
+    description: string,
+    images: string[],
+    phonenumber: string,
+    email: string
+}

@@ -5,8 +5,9 @@ import AdminBookingContent from '../../../src/components/admin-content/AdminBook
 import AdminHeaderContent from '../../../src/components/admin-content/AdminHeaderContent'
 import { checkSecret } from '../../../src/lib/functions'
 import { ADMIN_CODE } from '../../../src/lib/Strings'
+import { locationURL } from '../../../src/lib/urls'
 
-const BookingAdmin: NextPage = () => {
+const BookingAdmin: NextPage = ({ bookingItems }: InferGetStaticPropsType<typeof getStaticProps>) => {
     const [isAdmin, setAdminStatus] = useState<boolean>(false)
 
     useEffect(() => {
@@ -22,7 +23,7 @@ const BookingAdmin: NextPage = () => {
         return (
             <div>
                 <AdminHeaderContent />
-                <AdminBookingContent />
+                <AdminBookingContent bookingItems={bookingItems} />
             </div>
         )
     }
@@ -36,13 +37,12 @@ const BookingAdmin: NextPage = () => {
 }
 
 export const getStaticProps: GetStaticProps = async () => {
-    // const { about, skills, projects } = getAboutString()
+    const bookingItems = await (await fetch(`${locationURL}/api/booking`)).json()
+    console.log('items', bookingItems)
 
     return {
         props: {
-            // aboutText: about,
-            // skills: skills,
-            // projects: projects
+            bookingItems
         }
     }
 }

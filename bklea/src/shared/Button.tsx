@@ -29,14 +29,14 @@ const button = ({
     <button 
         style={{
             padding,
-            borderRadius: 10,
+            // borderRadius: 10,
             boxShadow: showShadow? '0px 5px 9px rgba(0,0,0,0.2)': '',
             border: showBorder? `${borderThickeness}px solid ${borderColor}`: 0,
             outline: 'none',
             fontWeight: isBold? 800 : 400,
             fontSize: size,
             cursor: isDisabled? 'not-allowed':'pointer',
-            ...styles
+            ...styles,
         }}
         onClick={onClick}
         onMouseOver={onMouseOver}

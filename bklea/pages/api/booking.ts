@@ -2,17 +2,45 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import sanityClient from '../../config/sanityClient'
 
+// returns all booking items
 const getBookingItems = async (res: NextApiResponse) => {
     try {
-        let booking = await sanityClient.fetch(`*[_type == "bookingItems"]{
+        let bookingItems = await sanityClient.fetch(`*[_type == "bookingItems"]{
+            _id,
             name,
             phonenumber,
             email,
             description,
             images,
         }`)
+        res.status(200).send(bookingItems)
+    } catch (error) {
+        res.send(error)
+    }
+}
+
+const deleteBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
+    try {
+        const bookingId = req.body
+        // console.log(bookingData)
+        let booking = await sanityClient.delete(bookingId)
+        console.log('Booking', booking)
         res.status(200).send(booking)
     } catch (error) {
+        console.log(error)
+        res.send(error)
+    }
+}
+
+const updateBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
+    try {
+        const bookingData = JSON.parse(req.body)
+        console.log(bookingData)
+        let booking = await sanityClient.createOrReplace(bookingData)
+        console.log('Booking', booking)
+        res.status(200).send(booking)
+    } catch (error) {
+        console.log(error)
         res.send(error)
     }
 }
@@ -24,23 +52,19 @@ const createBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
             cphonenumber,
             cemail,
             description,
-            files
         } = JSON.parse(req.body)
-        console.log(name)
         const nameLower = name.split(' ').join('_').toLowerCase()
-        console.log(nameLower)
 
         let booking = await sanityClient.createIfNotExists({ 
             _id: nameLower,
             phonenumber: cphonenumber,
             email: cemail,
             description,
-            images: files,
+            images: [],
             name,
             _type: 'bookingItems' 
         })
 
-        console.log(booking)
         res.status(200).send(booking)
     } catch (error) {
         console.log(error)
@@ -54,6 +78,12 @@ export default function handler(
   res: NextApiResponse
 ) {
     switch (req.method) {
+        case 'DELETE':
+            deleteBookingItem(req, res)
+            break;
+        case 'PATCH':
+            updateBookingItem(req, res)
+            break;
         case 'POST':
             createBookingItem(req, res)
             break;

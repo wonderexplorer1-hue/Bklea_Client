@@ -1,8 +1,7 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from 'next'
-import sanityClient from '../../config/sanityClient'
 
-const SECRET_CODE = '134'
+const SECRET_CODE = process.env.SECRET_CODE
 
 export default function handler(
   req: NextApiRequest,
@@ -10,14 +9,14 @@ export default function handler(
 ) {
     if (req.method !== 'POST') {
         res.status(400).send(false)
+        return
     }
 
     const { secretCode } = JSON.parse(req.body)
 
-    console.log(req.body, secretCode)
-
     if (SECRET_CODE === secretCode) {
         res.status(200).send(true)
+        return
     }
 
     // sanityClient.create(worker)

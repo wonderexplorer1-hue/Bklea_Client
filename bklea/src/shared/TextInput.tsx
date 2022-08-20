@@ -18,6 +18,7 @@ const textInput = ({
     placeholder,
     hideLabel=false,
     value,
+    defaultValue,
     isDisabled,
     onChange,
     max,
@@ -42,6 +43,7 @@ const textInput = ({
             maxLength={max}
             minLength={min}
             accept={accept}
+            defaultValue={defaultValue}
             style={{
                 width: '100%',
             }}

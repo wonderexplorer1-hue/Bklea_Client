@@ -12,8 +12,8 @@ const AdminContent = ({}) => {
     return (
         <div id={styles.admin}>
             <Row id={styles.cardswrapper} alignHorizontal='flex-start'>
-                {pages.map((page: any) => (
-                    <Card>
+                {pages.map((page: any, index: number) => (
+                    <Card key={index}>
                         <Link href={`admin/${page.path}`}>
                             {page.name}
                         </Link>

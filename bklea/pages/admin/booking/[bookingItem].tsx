@@ -1,19 +1,20 @@
-import type { GetStaticProps, InferGetStaticPropsType, NextPage } from 'next'
+import type { NextPage } from 'next'
 import Link from 'next/link'
-import { useRouter } from 'next/router'
 import { useEffect, useState } from 'react'
+import AdminBookingItemContent from '../../../src/components/admin-content/AdminBookingItemContent'
 import AdminHeaderContent from '../../../src/components/admin-content/AdminHeaderContent'
-import BookingItemContent from '../../../src/components/booking-content/BookingItemContent'
 import { checkSecret } from '../../../src/lib/functions'
 import { ADMIN_CODE } from '../../../src/lib/Strings'
+import { Booking } from '../../../src/lib/types'
 
 const BookingItem: NextPage = () => {
-    const router = useRouter()
-    const { bookingItem } = router.query
     const [isAdmin, setAdminStatus] = useState<boolean>(false)
+    const [bookingItem, setItem] = useState<Booking | null>(null)
 
     useEffect(() => {
         const code: string|null = sessionStorage.getItem(ADMIN_CODE)
+        const item = sessionStorage.getItem('bookingItem')
+        if (item) setItem(JSON.parse(item))
         if (code) {
             checkSecret(code).then((val:boolean) => {
                 setAdminStatus(val)
@@ -25,7 +26,7 @@ const BookingItem: NextPage = () => {
         return (
             <div>
                 <AdminHeaderContent />
-                <BookingItemContent />
+                <AdminBookingItemContent bookingItem={bookingItem} />
             </div>
         )
     }

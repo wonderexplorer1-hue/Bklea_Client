@@ -37,8 +37,11 @@
 
         .imageWrapper {
             position: relative;
-            width: 33.2%;
+            width: 33.1%;
             height: 18em;
+            margin: 0 .1%;
+            border: 2px solid #FF5252;
+            background-color: #03A9F4;
         }
     }
 }

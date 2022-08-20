@@ -1,40 +1,26 @@
 import { useState } from "react"
+import { Booking } from "../../lib/types"
 import { locationURL } from "../../lib/urls"
 import { Button, Column, Row, TextArea, TextInput } from "../../shared"
 import BookingCard from "../booking-content/BookingCard"
 import styles from "./AdminContent.module.scss"
 
+type PropsData = {
+    bookingItems: Booking[]
+}
+
 const AddBookingForm = () => {
-    const [files, setFiles] = useState<any[]>([])
     const [isDisabled, setIsDisabled] = useState<boolean>(false)
-    
-    const upLoaded  = (data: any) => {
-        const reader = new FileReader()
-        const cfiles = data.target.files
-
-        // if (file) setFileInfo(file)
-
-        reader.onload = async () => { 
-            const buffer = new Uint8Array(reader.result)
-            console.log('data', buffer)
-            setFiles((prev:any) => ([...prev, buffer]))
-        };
-
-        for (let file of cfiles) reader.readAsArrayBuffer(file)
-    }
-
 
     const onRegisterSubmitted = (e:any) => {
         e.preventDefault()
         const phonenumberFormat = /^\d{8}$/
         setIsDisabled(true)
-
-        console.log(files)
     
         let name = e.target[0].value,
             cphonenumber = e.target[1].value,
             cemail = e.target[2].value,
-            description = e.target[4].value;
+            description = e.target[3].value;
             
             // console.log(tags)
         if (name.length < 2) {
@@ -47,11 +33,7 @@ const AddBookingForm = () => {
             setIsDisabled(false)
             return
         }
-        if (!files || files?.length === 0) {
-            console.log('need tags')
-            setIsDisabled(false)
-            return
-        }
+
         if (description.length < 10) {
             console.log('description not long enough')
             setIsDisabled(false)
@@ -69,13 +51,14 @@ const AddBookingForm = () => {
         .then((res) => {
             console.log(res)
             setIsDisabled(false)
-            // location.href = '/success'
+            location.reload()
         })
         .catch(_ => { setIsDisabled(false) })
     }
 
     return (
-        <form  onSubmit={onRegisterSubmitted} id={styles.adminbookincontent}>
+        <form  onSubmit={onRegisterSubmitted} 
+        id={styles.adminBookinContentForm}>
             <TextInput 
                 className={styles.textInput}
                 label={'Name'}
@@ -85,22 +68,14 @@ const AddBookingForm = () => {
                 className={styles.textInput}
                 label={'Contact Phone Number'}
                 labelId={'cphonenumber'}
+                type={'number'}
             />
             <TextInput 
                 className={styles.textInput}
                 label={'Contact Email Address'}
                 labelId={'cemail'}
+                type={'email'}
             />
-
-            {/* <label className={styles.textInput}>Add Images</label>
-            <input
-                type={'file'}
-                accept=".jpg,.jpeg,.png,.svg"
-                multiple
-                onChange={upLoaded}
-                // disabled={state.submitted}
-            /> */}
-
             <TextArea 
                 className={styles.textInput}
                 label={'Description'}
@@ -117,17 +92,21 @@ const AddBookingForm = () => {
     )
 }
 
-const AdminBookingContent = () => {
+const AdminBookingContent = ({ bookingItems }: PropsData) => {
     const [addNewbooking, showAddNewBooking] = useState<boolean>(false)
     return (
-        <div id={styles.adminregistercontent}>
-            <Button text={'Add Booking Item'} onClick={() => showAddNewBooking(true)} />
-
+        <div id={styles.adminBookingContent}>
+            {!addNewbooking ? (
+                <Button text={'Add Booking Item'} onClick={() => showAddNewBooking(true)} />
+            ) : (
+                <Button text={'Cancel'} onClick={() => showAddNewBooking(false)} />
+            )}
+            
             {addNewbooking ? (
                 <AddBookingForm />
             ): (
                 <Row id={styles.cardswrapper} alignHorizontal='flex-start'>
-                    {['Driver','Car Wash','Utensils'].map(data => (
+                    {bookingItems.map(data => (
                         <BookingCard data={data} path={'admin/booking'} />
                     ))}
                 </Row>

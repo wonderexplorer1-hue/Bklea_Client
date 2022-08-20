@@ -1,10 +1,13 @@
 import { Column, Row } from "../../shared"
 import Image from 'next/image'
-import worker from '../../../public/worker.jpeg'
 import styles from './BookingContent.module.scss'
+import { Booking } from "../../lib/types"
 
+type AppProps = {
+    bookingItem: Booking | null
+}
 
-const BookingItemContent = ({ bookingItem }: any) => {
+const BookingItemContent = ({ bookingItem }: AppProps) => {
     return (
         <div id={styles.bookingItemContent}>
             <h2>
@@ -14,23 +17,22 @@ const BookingItemContent = ({ bookingItem }: any) => {
             <Column className={styles.column} alignHorizontal='flex-start'>
                 <h3>Description</h3>
                 <article>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere quas totam voluptate quibusdam labore deleniti animi eos consequuntur minus saepe. Fugit reprehenderit deleniti repellat, nam veniam soluta accusantium est in!
+                    {bookingItem && bookingItem.description}
                 </article>
                 <h3>Please Contact Us To Proceed With The Booking</h3>
-                <p>Phone Number:</p>
-                <p>Email:</p>
+                <p>Phone Number: {bookingItem && bookingItem.phonenumber}</p>
+                <p>Email: {bookingItem && bookingItem.email}</p>
 
-                <Row id={styles.imageswrapper} alignHorizontal='space-between'>
-                    {['Driver','Car Wash','Utensils'].map(data => (
-                        <div className={styles.imageWrapper}>
-                            <Image 
+                <Row id={styles.imageswrapper} alignHorizontal='flex-start'>
+                    {bookingItem?.images.map((imageURL, ind:number) => (
+                        <div key={ind} className={styles.imageWrapper}>
+                            <Image
                                 objectPosition={'relative'}
                                 layout="fill"
-                                objectFit="cover"
-                                src={worker}
+                                objectFit="contain"
+                                src={imageURL}
                             />
                         </div>
-
                     ))}
                 </Row>
             </Column>

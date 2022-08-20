@@ -1,13 +1,26 @@
-import { createClient } from "next-sanity";
-import imageUrlBuilder from "san";
+import { createClient, SanityClient } from "next-sanity";
 
+abstract class Setup {
+    static client: SanityClient
+    constructor() {
+        Setup.client = createClient({
+            projectId: process.env.PROJECT_ID,
+            dataset: process.env.NODE_ENV,
+            apiVersion: process.env.API_VERSION,
+            token: process.env.TOKEN,
+            useCdn: false
+        });
+    }
 
-const sanityClient = createClient({
-    projectId: "27bs7ljm",
-    dataset: "development",
-    apiVersion: "2022-03-25",
-    token: 'skR0hOXIHB8hTtvLFApuRVMSbg2Tjy8NcWMuIWHpfJRpOdqlD36KrYg6Te8iiYCH4vb6U64Fmtm9H9xXcYFdNPkcIXqq4C0pswoXTXhy8y23KQ13sXWdw4dHLoSnCZe8AWDNMQjjukvc9sY4grvEnu8wRGSpLqOOUhxjkTkUhnXVA62KL6Z2',
-    useCdn: false
-});
+    get getClient() { return Setup.client }
+}
 
+class SanitySetup extends Setup {
+    constructor() {
+        super()
+    }
+}
+
+const sanityClient = new SanitySetup().getClient
+export const publicClient = sanityClient
 export default sanityClient
