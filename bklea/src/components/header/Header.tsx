@@ -16,6 +16,7 @@ const Header = () => {
                 layout="fill"
                 objectFit="cover"
                 src={worker}
+                alt={'home image'}
             />
             <div className={styles.sectionWrapper}>
                 <section>

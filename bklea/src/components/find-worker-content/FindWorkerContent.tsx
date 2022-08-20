@@ -11,7 +11,7 @@ const FindWorkerContent = ({ tags=[] }) => {
             </h2>
             <Row id={styles.cardswrapper} alignHorizontal='flex-start'>
                 {tags.map((tag:Tag) => (
-                    <TagCard tag={tag.name}  />
+                    <TagCard key={tag} tag={tag.name}  />
                 ))}
             </Row>
         </div>

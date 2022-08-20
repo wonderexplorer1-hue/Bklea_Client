@@ -106,8 +106,8 @@ const AdminBookingContent = ({ bookingItems }: PropsData) => {
                 <AddBookingForm />
             ): (
                 <Row id={styles.cardswrapper} alignHorizontal='flex-start'>
-                    {bookingItems.map(data => (
-                        <BookingCard data={data} path={'admin/booking'} />
+                    {bookingItems.map((data, ind) => (
+                        <BookingCard key={ind} data={data} path={'admin/booking'} />
                     ))}
                 </Row>
             )}

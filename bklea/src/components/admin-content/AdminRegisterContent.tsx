@@ -7,7 +7,7 @@ const WorkerDataRow = ({ worker }:any) => {
         <Row>
             <Column>
                 <p>{worker.fullName}</p>
-                {worker.tags.map((tag:string) => (<p>{tag}</p>))}
+                {worker.tags.map((tag:string) => (<p key={tag}>{tag}</p>))}
             </Column>
             
             <p>{worker.profession}</p>

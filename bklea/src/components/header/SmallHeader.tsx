@@ -14,6 +14,7 @@ const SmallHeader = ({title}:any) => {
                 layout="fill"
                 objectFit="cover"
                 src={worker}
+                alt={'header image'}
             />
             <div id={styles.overlay}></div>
             <h1>{title}</h1>

@@ -31,6 +31,7 @@ const BookingItemContent = ({ bookingItem }: AppProps) => {
                                 layout="fill"
                                 objectFit="contain"
                                 src={imageURL}
+                                alt={'images for booking'}
                             />
                         </div>
                     ))}
