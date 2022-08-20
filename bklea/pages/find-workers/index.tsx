@@ -3,7 +3,7 @@ import SmallHeader from '../../src/components/header/SmallHeader'
 import FindWorkerContent from '../../src/components/find-worker-content/FindWorkerContent'
 import { locationURL } from '../../src/lib/urls'
 
-const FindWorker: NextPage = ({ tags }: InferGetStaticPropsType<typeof getStaticProps>) => {
+const FindWorker: NextPage = ({ tags=[] }: InferGetStaticPropsType<typeof getStaticProps>) => {
   return (
     <div>
       <SmallHeader title={'Find Workers'} />

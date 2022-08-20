@@ -6,7 +6,7 @@ import { locationURL } from '../../src/lib/urls'
 // import Image from 'next/image'
 // import styles from '../styles/Home.module.css'
 
-const Booking: NextPage = ({ bookingItems }: InferGetStaticPropsType<typeof getStaticProps>) => {
+const Booking: NextPage = ({ bookingItems=[] }: InferGetStaticPropsType<typeof getStaticProps>) => {
   return (
     <div>
       <SmallHeader title={'Booking (Louer)'} />

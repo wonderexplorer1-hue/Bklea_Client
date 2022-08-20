@@ -3,7 +3,7 @@ import RegisterContent from '../src/components/register-content/RegisterContent'
 import SmallHeader from '../src/components/header/SmallHeader'
 import { locationURL } from '../src/lib/urls'
 
-const Register: NextPage = ({ tags }: InferGetStaticPropsType<typeof getStaticProps>) => {
+const Register: NextPage = ({ tags=[] }: InferGetStaticPropsType<typeof getStaticProps>) => {
   return (
     <div>
       <SmallHeader title={'Register'} />

@@ -7,7 +7,7 @@ import { checkSecret } from '../../../src/lib/functions'
 import { ADMIN_CODE } from '../../../src/lib/Strings'
 import { locationURL } from '../../../src/lib/urls'
 
-const BookingAdmin: NextPage = ({ bookingItems }: InferGetStaticPropsType<typeof getStaticProps>) => {
+const BookingAdmin: NextPage = ({ bookingItems=[] }: InferGetStaticPropsType<typeof getStaticProps>) => {
     const [isAdmin, setAdminStatus] = useState<boolean>(false)
 
     useEffect(() => {
