@@ -1,6 +1,6 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from 'next'
-import sanityClient from '../../config/sanityClient'
+import sanityClient from '../../../config/sanityClient'
 
 // returns all booking items
 const getBookingItems = async (res: NextApiResponse) => {

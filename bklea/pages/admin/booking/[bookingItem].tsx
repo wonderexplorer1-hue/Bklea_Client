@@ -1,4 +1,4 @@
-import type { NextPage } from 'next'
+import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType, NextPage } from 'next'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import AdminBookingItemContent from '../../../src/components/admin-content/AdminBookingItemContent'
@@ -6,15 +6,20 @@ import AdminHeaderContent from '../../../src/components/admin-content/AdminHeade
 import { checkSecret } from '../../../src/lib/functions'
 import { ADMIN_CODE } from '../../../src/lib/Strings'
 import { Booking } from '../../../src/lib/types'
+import { locationURL } from '../../../src/lib/urls'
 
-const BookingItem: NextPage = () => {
+type PageProps ={ 
+    bookingItem: Booking
+}
+
+const BookingItem: NextPage = ({ bookingItem=[] }: InferGetStaticPropsType<typeof getStaticProps>) => {
     const [isAdmin, setAdminStatus] = useState<boolean>(false)
-    const [bookingItem, setItem] = useState<Booking | null>(null)
+    // const [bookingItems, setItem] = useState<Booking | null>(null)
 
     useEffect(() => {
         const code: string|null = sessionStorage.getItem(ADMIN_CODE)
-        const item = sessionStorage.getItem('bookingItem')
-        if (item) setItem(JSON.parse(item))
+        // const item = sessionStorage.getItem('bookingItem')
+        // if (item) setItem(JSON.parse(item))
         if (code) {
             checkSecret(code).then((val:boolean) => {
                 setAdminStatus(val)
@@ -39,5 +44,37 @@ const BookingItem: NextPage = () => {
     )
 }
 
+// This function gets called at build time
+export const getStaticPaths: GetStaticPaths = async () => {
+    // Call an external API endpoint to get posts
+    const bookingItems = await (await fetch(`${locationURL}/api/booking`)).json()
+  
+    // Get the paths we want to pre-render based on posts
+    console.log(bookingItems)
+    const paths = bookingItems.map((item: Booking) => ({
+        params: { id: item.name },
+    }))
+  
+    // We'll pre-render only these paths at build time.
+    // { fallback: false } means other routes should 404.
+    return { paths, fallback: false }
+}
+
+export const getStaticProps: GetStaticProps = async ({ params }) => {
+    console.log('PARAMS', params)
+    if (!params) return {
+        props: {
+            bookingItem: {}   
+        }
+    }
+    const bookingItem = await (await fetch(`${locationURL}/api/booking/${params.id}`)).json()
+    console.log('items', bookingItem)
+
+    return {
+        props: {
+            bookingItem
+        }
+    }
+}
 
 export default BookingItem

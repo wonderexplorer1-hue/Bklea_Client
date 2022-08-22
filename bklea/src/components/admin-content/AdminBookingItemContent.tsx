@@ -12,9 +12,6 @@ type PropData = {
     bookingItem: Booking | null
 }
 
-type AdminPropData = {
-    bookingItem: Booking | null
-}
 
 const EditBookingForm = ({ bookingItem }: PropData) => {
     const [isDisabled, setIsDisabled] = useState<boolean>(false)

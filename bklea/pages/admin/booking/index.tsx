@@ -7,7 +7,7 @@ import { checkSecret } from '../../../src/lib/functions'
 import { ADMIN_CODE } from '../../../src/lib/Strings'
 import { locationURL } from '../../../src/lib/urls'
 
-const BookingAdmin: NextPage = ({ bookingItems=[] }: InferGetStaticPropsType<typeof getStaticProps>) => {
+const BookingAdmin: NextPage = ({ bookingItems=[] }: any) => {
     const [isAdmin, setAdminStatus] = useState<boolean>(false)
 
     useEffect(() => {
@@ -36,9 +36,8 @@ const BookingAdmin: NextPage = ({ bookingItems=[] }: InferGetStaticPropsType<typ
     )
 }
 
-export const getStaticProps: GetStaticProps = async () => {
+export async function getStaticProps() {
     const bookingItems = await (await fetch(`${locationURL}/api/booking`)).json()
-    console.log('items', bookingItems)
 
     return {
         props: {

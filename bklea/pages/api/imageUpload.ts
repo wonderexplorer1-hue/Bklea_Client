@@ -1,16 +1,16 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from 'next'
 import urlFor, { publicSanityClient } from '../../config/imageURL'
-import sanityClient from '../../config/sanityClient'
+// import sanityClient from '../../config/sanityClient'
 
-const getTags = async (res: NextApiResponse) => {
-    try {
-        let tags = await sanityClient.fetch('*[_type == "tags"]{name, _id}')
-        res.status(200).send(tags)
-    } catch (error) {
-        res.send(error)
-    }
-}
+// const getTags = async (res: NextApiResponse) => {
+//     try {
+//         let tags = await sanityClient.fetch('*[_type == "tags"]{name, _id}')
+//         res.status(200).send(tags)
+//     } catch (error) {
+//         res.send(error)
+//     }
+// }
 
 const uploadImage = async (req: NextApiRequest, res: NextApiResponse) => {
     const file = req.body
