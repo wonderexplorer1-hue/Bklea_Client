@@ -35,9 +35,9 @@ const deleteBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
 const updateBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
     try {
         const bookingData = JSON.parse(req.body)
-        console.log(bookingData)
+        console.log('UPdate booking', bookingData)
         let booking = await sanityClient.createOrReplace(bookingData)
-        console.log('Booking', booking)
+        // console.log('Booking', booking)
         res.status(200).send(booking)
     } catch (error) {
         console.log(error)

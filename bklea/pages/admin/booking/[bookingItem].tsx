@@ -52,7 +52,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     // Get the paths we want to pre-render based on posts
     console.log(bookingItems)
     const paths = bookingItems.map((item: Booking) => ({
-        params: { id: item.name },
+        params: { bookingItem: item.name },
     }))
   
     // We'll pre-render only these paths at build time.
@@ -67,7 +67,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
             bookingItem: {}   
         }
     }
-    const bookingItem = await (await fetch(`${locationURL}/api/booking/${params.id}`)).json()
+    const bookingItem = await (await fetch(`${locationURL}/api/booking/${params.bookingItem}`)).json()
     console.log('items', bookingItem)
 
     return {

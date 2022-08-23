@@ -1,17 +1,17 @@
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType, NextPage } from 'next'
 import SmallHeader from '../../src/components/header/SmallHeader'
-import { useRouter } from 'next/router'
+// import { useRouter } from 'next/router'
 import BookingItemContent from '../../src/components/booking-content/BookingItemContent'
-import { useEffect, useState } from 'react'
+// import { useEffect, useState } from 'react'
 import { Booking } from '../../src/lib/types'
 import { locationURL } from '../../src/lib/urls'
 // import Head from 'next/head'
 // import Image from 'next/image'
 // import styles from '../styles/Home.module.css'
 
-const BookingItem: NextPage = ({bookingItem=[]}: InferGetStaticPropsType<typeof getStaticProps> ) => {
-    const router = useRouter()
-    const { bookingName } = router.query
+const BookingItem: NextPage = ({bookingItem}: InferGetStaticPropsType<typeof getStaticProps> ) => {
+    // const router = useRouter()
+    // const { bookingName } = router.query
     // const [bookingItems, setItem] = useState<Booking | null>(null)
 
     // useEffect(() => {
@@ -21,7 +21,7 @@ const BookingItem: NextPage = ({bookingItem=[]}: InferGetStaticPropsType<typeof 
 
     return (
         <div>
-            <SmallHeader title={bookingName} />
+            <SmallHeader title={bookingItem.name} />
             <BookingItemContent bookingItem={bookingItem} />
         </div>
     )
@@ -34,7 +34,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     // Get the paths we want to pre-render based on posts
     console.log(bookingItems)
     const paths = bookingItems.map((item: Booking) => ({
-        params: { id: item.name },
+        params: { bookingItem: item.name },
     }))
   
     // We'll pre-render only these paths at build time.
@@ -43,13 +43,12 @@ export const getStaticPaths: GetStaticPaths = async () => {
 }
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
-    console.log('PARAMS', params)
     if (!params) return {
         props: {
             bookingItem: {}   
         }
     }
-    const bookingItem = await (await fetch(`${locationURL}/api/booking/${params.id}`)).json()
+    const bookingItem = await (await fetch(`${locationURL}/api/booking/${params.bookingItem}`)).json()
     console.log('items', bookingItem)
 
     return {
