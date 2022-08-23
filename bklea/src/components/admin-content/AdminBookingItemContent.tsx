@@ -7,11 +7,9 @@ import { Button, TextArea, TextInput } from "../../shared"
 import BookingItemContent from "../booking-content/BookingItemContent"
 import styles from "./AdminContent.module.scss"
 
-
 type PropData = {
     bookingItem: Booking | null
 }
-
 
 const EditBookingForm = ({ bookingItem }: PropData) => {
     const [isDisabled, setIsDisabled] = useState<boolean>(false)
@@ -21,17 +19,10 @@ const EditBookingForm = ({ bookingItem }: PropData) => {
         const phonenumberFormat = /^\d{8}$/
         setIsDisabled(true)
     
-        let name = e.target[0].value,
-            cphonenumber = e.target[1].value,
-            cemail = e.target[2].value,
-            description = e.target[4].value;
-            
-            // console.log(tags)
-        if (name.length < 2) {
-            console.log('name required')
-            setIsDisabled(false)
-            return
-        }
+        let cphonenumber = e.target[0].value,
+            cemail = e.target[1].value,
+            description = e.target[2].value;
+
         if (!phonenumberFormat.test(cphonenumber)) {
             console.log('phone number error')
             setIsDisabled(false)
@@ -44,21 +35,23 @@ const EditBookingForm = ({ bookingItem }: PropData) => {
         }
 
         cphonenumber = parseInt(cphonenumber)
+        const newBookingItem = {
+            ...bookingItem,
+            phonenumber: cphonenumber, 
+            email: cemail, 
+            description, 
+        }
+        // console.log('BookingItem 1', newBookingItem)
         
         fetch(`${locationURL}/api/booking`, {
-            method: 'UPDATE',
-            body: JSON.stringify({
-                ...bookingItem,
-                name, 
-                phonenumber: cphonenumber, 
-                email: cemail, 
-                description, 
-            })
+            method: 'PATCH',
+            body: JSON.stringify(newBookingItem)
         })
+        .then((res) => res.json())
         .then((res) => {
-            console.log(res)
+            // console.log(res)
             setIsDisabled(false)
-            // location.href = '/success'
+            location.href = '/admin'
         })
         .catch(_ => { setIsDisabled(false) })
     }
@@ -132,7 +125,7 @@ const AddImageForm = ({ bookingItem }: PropData) => {
                 // .then((res2) => (res2.json()))
                 .then(res3 => {
                     location.href = '/admin'
-                    console.log(res3)
+                    // console.log(res3)
                 })
             })
             .catch(e => console.log(e))
