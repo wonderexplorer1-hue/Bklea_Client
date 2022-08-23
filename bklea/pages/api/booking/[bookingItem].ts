@@ -21,7 +21,7 @@ const getBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
         res.status(200).send(JSON.stringify(bookingItems))
     } catch (error) {
         console.log('ERROR1', error)
-        res.send(error)
+        res.send([])
     }
 }
 

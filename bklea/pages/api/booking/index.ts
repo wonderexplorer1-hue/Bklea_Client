@@ -14,10 +14,9 @@ const getBookingItems = async (res: NextApiResponse) => {
             images,
         }`)
         console.log('BOOKIN Items', bookingItems)
-        if (!bookingItems) return res.status(200).send([])
         return res.status(200).send(JSON.stringify(bookingItems))
     } catch (error) {
-        res.send(error)
+        res.status(400).send([])
     }
 }
 
@@ -29,7 +28,7 @@ const deleteBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
         res.status(200).send(JSON.stringify(booking))
     } catch (error) {
         console.log(error)
-        res.send(error)
+        res.status(400).send({})
     }
 }
 
@@ -43,7 +42,7 @@ const updateBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
         res.status(200).send(JSON.stringify(booking))
     } catch (error) {
         console.log(error)
-        res.send(error)
+        res.status(400).send({})
     }
 }
 
@@ -70,7 +69,7 @@ const createBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
         res.status(200).send(JSON.stringify(booking))
     } catch (error) {
         console.log(error)
-        res.send(error)
+        res.status(400).send({})
     }
 }
 
