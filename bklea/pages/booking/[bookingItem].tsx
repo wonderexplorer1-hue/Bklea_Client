@@ -43,18 +43,22 @@ export const getStaticPaths: GetStaticPaths = async () => {
 }
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
-    if (!params) return {
-        props: {
-            bookingItem: {}   
-        }
-    }
-    const bookingItem = await (await fetch(`${locationURL}/api/booking/${params.bookingItem}`)).json()
-    console.log('items', bookingItem)
 
-    return {
-        props: {
-            bookingItem
+    try {
+        const bookingItem = await (await fetch(`${locationURL}/api/booking/${params?.bookingItem}`)).json()
+        console.log('items', bookingItem)
+        return {
+            props: {
+                bookingItem: bookingItem[0]
+            }
         }
+    } catch (error) {
+        return {
+            props: {
+                bookingItem: {}   
+            }
+        }
+        
     }
 }
 
