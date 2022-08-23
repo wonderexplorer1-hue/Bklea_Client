@@ -75,7 +75,14 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     } catch (error) {
         return {
             props: {
-                bookingItem: {}   
+                bookingItem: {
+                    _id: 'Error',
+                    description: 'error',
+                    email: 'error',
+                    images: [],
+                    name: 'error',
+                    phonenumber: 33333333
+                }     
             }
         }
     } 

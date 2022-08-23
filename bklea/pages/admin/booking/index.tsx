@@ -37,13 +37,22 @@ const BookingAdmin: NextPage = ({ bookingItems=[] }: any) => {
 }
 
 export async function getStaticProps() {
-    const bookingItems = await (await fetch(`${locationURL}/api/booking`)).json()
+    try {
+        const bookingItems = await (await fetch(`${locationURL}/api/booking`)).json()
 
-    return {
-        props: {
-            bookingItems
+        return {
+            props: {
+                bookingItems
+            }
+        }
+    } catch (error) {
+        return {
+            props: {
+                bookingItems:[]
+            }
         }
     }
+
 }
 
 export default BookingAdmin

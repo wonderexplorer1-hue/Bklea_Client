@@ -16,13 +16,20 @@ const Booking: NextPage = ({ bookingItems=[] }: InferGetStaticPropsType<typeof g
 }
 
 export const getStaticProps: GetStaticProps = async () => {
-  const bookingItems = await (await fetch(`${locationURL}/api/booking`)).json()
-  console.log('items', bookingItems)
+  try {
+    const bookingItems = await (await fetch(`${locationURL}/api/booking`)).json()
 
-  return {
-    props: {
-      bookingItems
+    return {
+      props: {
+          bookingItems
+      }
     }
+  } catch (error) {
+      return {
+          props: {
+              bookingItems:[]
+          }
+      }
   }
 }
 
