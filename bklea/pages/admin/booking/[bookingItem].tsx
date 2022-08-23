@@ -47,6 +47,7 @@ const BookingItem: NextPage = ({ bookingItem=[] }: InferGetStaticPropsType<typeo
 // This function gets called at build time
 export const getStaticPaths: GetStaticPaths = async () => {
     // Call an external API endpoint to get posts
+    
     const bookingItems = await (await fetch(`${locationURL}/api/booking`)).json()
   
     // Get the paths we want to pre-render based on posts

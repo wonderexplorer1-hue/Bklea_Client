@@ -39,7 +39,7 @@ const BookingAdmin: NextPage = ({ bookingItems=[] }: any) => {
 export async function getStaticProps() {
     try {
         const bookingItems = await (await fetch(`${locationURL}/api/booking`)).json()
-
+        console.log("SAASAS", bookingItems)
         return {
             props: {
                 bookingItems
