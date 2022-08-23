@@ -68,11 +68,12 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
         }
     }
     const bookingItem = await (await fetch(`${locationURL}/api/booking/${params.bookingItem}`)).json()
-    console.log('items', bookingItem)
+
+    console.log('Booking items!!!!!!!!', bookingItem[0])
 
     return {
         props: {
-            bookingItem
+            bookingItem: bookingItem[0]
         }
     }
 }

@@ -15,7 +15,7 @@ const getBookingItems = async (res: NextApiResponse) => {
         }`)
         console.log('BOOKIN Items', bookingItems)
         if (!bookingItems) return res.status(200).send([])
-        return res.status(200).send(bookingItems)
+        return res.status(200).send(JSON.stringify(bookingItems))
     } catch (error) {
         res.send(error)
     }
@@ -26,7 +26,7 @@ const deleteBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
         const bookingId = req.body
         // console.log(bookingData)
         let booking = await sanityClient.delete(bookingId)
-        res.status(200).send(booking)
+        res.status(200).send(JSON.stringify(booking))
     } catch (error) {
         console.log(error)
         res.send(error)
@@ -40,7 +40,7 @@ const updateBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
         // return
         let booking = await sanityClient.createOrReplace(bookingData)
         // console.log('Booking', booking)
-        res.status(200).send(booking)
+        res.status(200).send(JSON.stringify(booking))
     } catch (error) {
         console.log(error)
         res.send(error)
@@ -67,7 +67,7 @@ const createBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
             _type: 'bookingItems' 
         })
 
-        res.status(200).send(booking)
+        res.status(200).send(JSON.stringify(booking))
     } catch (error) {
         console.log(error)
         res.send(error)

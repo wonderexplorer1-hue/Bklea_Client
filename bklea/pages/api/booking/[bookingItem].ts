@@ -4,11 +4,11 @@ import sanityClient from '../../../config/sanityClient'
 
 // returns all booking items
 const getBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
-    const { booking } = req.query
-    console.log('BOOKing', booking)
+    const { bookingItem } = req.query
+    console.log('BOOKing', bookingItem)
 
     try {
-        let bookingItems = await sanityClient.fetch(`*[_type == "bookingItems" && name == "${booking}"]{
+        let bookingItems = await sanityClient.fetch(`*[_type == "bookingItems" && name == "${bookingItem}"]{
             _id,
             name,
             phonenumber,
@@ -16,9 +16,11 @@ const getBookingItem = async (req: NextApiRequest, res: NextApiResponse) => {
             description,
             images,
         }`)
-        res.status(200).send(bookingItems[0])
+        // console.log(bookingItems[0])
+
+        res.status(200).send(JSON.stringify(bookingItems))
     } catch (error) {
-        console.log(error)
+        console.log('ERROR1', error)
         res.send(error)
     }
 }
