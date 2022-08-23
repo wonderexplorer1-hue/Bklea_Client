@@ -29,17 +29,22 @@ const BookingItem: NextPage = ({bookingItem}: InferGetStaticPropsType<typeof get
 
 export const getStaticPaths: GetStaticPaths = async () => {
     // Call an external API endpoint to get posts
-    const bookingItems = await (await fetch(`${locationURL}/api/booking`)).json()
+    try {
+        const bookingItems = await (await fetch(`${locationURL}/api/booking`)).json()
   
-    // Get the paths we want to pre-render based on posts
-    console.log(bookingItems)
-    const paths = bookingItems.map((item: Booking) => ({
-        params: { bookingItem: item.name },
-    }))
+        // Get the paths we want to pre-render based on posts
+
+        const paths = bookingItems.map((item: Booking) => ({
+            params: { bookingItem: item.name },
+        }))
+      
+        // We'll pre-render only these paths at build time.
+        // { fallback: false } means other routes should 404.
+        return { paths, fallback: false }
+    } catch (error) {
+        return { paths:[], fallback: false }
+    }
   
-    // We'll pre-render only these paths at build time.
-    // { fallback: false } means other routes should 404.
-    return { paths, fallback: false }
 }
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {

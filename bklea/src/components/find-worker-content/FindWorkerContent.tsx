@@ -3,7 +3,7 @@ import { Row } from '../../shared'
 import TagCard from './TagCard'
 import { Tag } from '../../lib/types'
 
-const FindWorkerContent = ({ tags=[] }) => {
+const FindWorkerContent = ({ tags }: any) => {
     return (
         <div id={styles.findworkercontent}>
             <h2>

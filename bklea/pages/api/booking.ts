@@ -1,6 +1,6 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from 'next'
-import sanityClient from '../../../config/sanityClient'
+import sanityClient from '../../config/sanityClient'
 
 // returns all booking items
 const getBookingItems = async (res: NextApiResponse) => {
@@ -14,7 +14,7 @@ const getBookingItems = async (res: NextApiResponse) => {
             images,
         }`)
         console.log('BOOKIN Items', bookingItems)
-        return res.status(200).json(bookingItems)
+        res.status(200).json(bookingItems)
     } catch (error) {
         res.status(400).json(error)
     }

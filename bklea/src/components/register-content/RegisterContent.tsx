@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { SelectInputOption } from '../../lib/types'
 import { locationURL } from '../../lib/urls'
 
-const RegisterContent = ({ tags=[] }) => {
+const RegisterContent = ({ tags }: any) => {
     const [tagVals, addTags] = useState<SelectInputOption[]>()
     const [isDisabled, setIsDisabled] = useState<boolean>(false)
     const onSelectTag = (val:SelectInputOption) => {
