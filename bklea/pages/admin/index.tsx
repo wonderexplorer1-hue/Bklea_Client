@@ -34,15 +34,15 @@ const Admin: NextPage = () => {
   )
 }
 
-export const getStaticProps: GetStaticProps = async () => {
-  // const { about, skills, projects } = getAboutString()
+// export const getStaticProps: GetStaticProps = async () => {
+//   // const { about, skills, projects } = getAboutString()
 
-  return {
-    props: {
+//   return {
+//     props: {
       
-    }
-  }
-}
+//     }
+//   }
+// }
 
 
 export default Admin

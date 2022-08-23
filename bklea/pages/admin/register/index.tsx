@@ -35,13 +35,13 @@ const RegisterAdmin: NextPage = () => {
     )
 }
 
-export const getStaticProps: GetStaticProps = async () => {
+// export const getStaticProps: GetStaticProps = async () => {
 
-    return {
-        props: {
-            // tags
-        }
-    }
-}
+//     return {
+//         props: {
+//             // tags
+//         }
+//     }
+// }
 
 export default RegisterAdmin
