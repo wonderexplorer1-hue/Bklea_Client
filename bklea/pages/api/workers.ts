@@ -22,9 +22,9 @@ const getWorker = async (req:NextApiRequest, res: NextApiResponse) => {
       description,
       _type
     }`)
-    res.status(200).send(tags)
+    res.status(200).json(JSON.stringify(tags))
   } catch (error) {
-    res.send(error)
+    res.json(JSON.stringify(error))
   }
 }
 
@@ -37,7 +37,7 @@ const createWorker = async (req:NextApiRequest, res: NextApiResponse) => {
     tags,
     description,
   } = JSON.parse(req.body)
-  console.log(req.body)
+  // console.log(req.body)
   const workerId = uuid()
   const id = `${phonenumber}`
   const date = Date.now().toPrecision()
@@ -58,9 +58,9 @@ const createWorker = async (req:NextApiRequest, res: NextApiResponse) => {
   
   try {
     const data = await sanityClient.createOrReplace(worker)
-    res.status(200).send(data)
+    res.status(200).json(JSON.stringify(data))
   } catch (error) {
-    res.status(400).send(error)
+    res.status(400).json(JSON.stringify(error))
   }
 }
 
@@ -77,7 +77,7 @@ export default function handler(
       getWorker(req, res)
       break;
     default:
-      res.status(400).send({ success: false })
+      res.status(400).json(JSON.stringify({ success: false }))
       break;
   }
 }
