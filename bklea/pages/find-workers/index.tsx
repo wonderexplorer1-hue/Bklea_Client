@@ -15,7 +15,6 @@ const FindWorker: NextPage = ({ tags }: InferGetStaticPropsType<typeof getStatic
 export const getStaticProps: GetStaticProps = async () => {
   try {
     const tags = await (await fetch(`${locationURL}/api/tags`)).json()
-  
     return {
       props: {
         tags

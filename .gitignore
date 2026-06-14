@@ -1,1 +1,5 @@
-./salmon-mallard/node_modules
+/salmon-mallard/node_modules
+/bklea/bklea/node_modules
+/bklea/bklea/.next
+/bklea/bklea/.env
+/bklea/bklea/.env.local
